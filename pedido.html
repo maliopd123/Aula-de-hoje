@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pedido de Comida</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff7f0;
+      margin: 0;
+      padding: 20px;
+    }
+    header {
+      text-align: center;
+      background: #ff7b00;
+      color: white;
+      padding: 15px;
+      border-radius: 8px;
+    }
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .item {
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .item img {
+      width: 100%;
+      border-radius: 8px;
+    }
+    button {
+      background: #ff7b00;
+      border: none;
+      color: white;
+      padding: 10px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    #carrinho {
+      margin-top: 30px;
+      padding: 20px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    #total {
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🍔 Pedido de Comida</h1>
+    <p>Escolha seus pratos favoritos!</p>
+  </header>
+
+  <div class="menu">
+    <div class="item">
+      <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" alt="Hambúrguer" />
+      <h3>Hambúrguer</h3>
+      <p>R$ 15,00</p>
+      <button onclick="addItem('Hambúrguer', 15)">Adicionar</button>
+    </div>
+
+    <div class="item">
+      <img src="https://cdn-icons-png.flaticon.com/512/1404/1404945.png" alt="Pizza" />
+      <h3>Pizza</h3>
+      <p>R$ 30,00</p>
+      <button onclick="addItem('Pizza', 30)">Adicionar</button>
+    </div>
+
+    <div class="item">
+      <img src="https://cdn-icons-png.flaticon.com/512/415/415733.png" alt="Suco" />
+      <h3>Suco</h3>
+      <p>R$ 8,00</p>
+      <button onclick="addItem('Suco', 8)">Adicionar</button>
+    </div>
+  </div>
+
+  <div id="carrinho">
+    <h2>🛒 Seu Carrinho</h2>
+    <ul id="lista"></ul>
+    <p id="total">Total: R$ 0,00</p>
+    <button onclick="finalizarPedido()">Finalizar Pedido</button>
+  </div>
+
+  <script>
+    let total = 0;
+    const lista = document.getElementById('lista');
+    const totalTxt = document.getElementById('total');
+
+    function addItem(nome, preco) {
+      const li = document.createElement('li');
+      li.textContent = `${nome} - R$ ${preco.toFixed(2)}`;
+      lista.appendChild(li);
+      total += preco;
+      totalTxt.textContent = `Total: R$ ${total.toFixed(2)}`;
+    }
+
+    function finalizarPedido() {
+      if (total === 0) {
+        alert('Adicione algum item ao carrinho!');
+        return;
+      }
+      alert(`Pedido realizado com sucesso! Total: R$ ${total.toFixed(2)}`);
+      window.location.href = 'index.html'; // volta para login
+    }
+  </script>
+</body>
+</html>
